@@ -7,10 +7,2461 @@
   <meta name="theme-color" content="#1c1b18">
   <title>Register · 英文学术写作审读台</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1b18'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23f7f1e5' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='50' cy='46' r='4' fill='%23a63d28'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script src="js/lexicon.js" defer></script>
-  <script src="js/analysis.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <style>
+/* ==========================================================================
+   Register — Academic Writing Desk
+   A local-first readability & register review sheet
+   ========================================================================== */
+
+:root {
+  --paper: #efe7d8;
+  --paper-deep: #e6dcc9;
+  --sheet: #fbf7ef;
+  --sheet-soft: #f6f0e4;
+  --ink: #1c1b18;
+  --ink-soft: #3a352e;
+  --muted: #625a4e;
+  --line: rgba(28, 27, 24, 0.16);
+  --line-strong: rgba(28, 27, 24, 0.42);
+  --accent: #a63d28;
+  --accent-deep: #842f1e;
+  --accent-wash: #f0d6c9;
+  --mustard: #e8c264;
+  --mustard-soft: #f4dfa4;
+  --forest: #22382f;
+  --cream: #f6efe1;
+
+  --serif-en: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --serif-cn: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "Avenir Next", "Helvetica Neue", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(232, 194, 100, 0.22), transparent 62%),
+    radial-gradient(900px 600px at -10% 22%, rgba(166, 61, 40, 0.07), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 500;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 13px;
+  text-decoration: none;
+  transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--ink);
+  background: rgba(239, 231, 216, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1360px;
+  min-height: 74px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--serif-en);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  flex: none;
+}
+
+.brand-mark i {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  color: var(--mustard);
+  font-size: 22px;
+  font-style: normal;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-copy strong {
+  font-family: var(--serif-en);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1;
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.2;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+}
+
+.privacy-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+.privacy-note svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-link {
+  position: relative;
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.header-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+
+.header-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 60px 40px 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.hero::before {
+  content: "¶";
+  position: absolute;
+  top: 4px;
+  right: 310px;
+  color: rgba(28, 27, 24, 0.055);
+  font-family: var(--serif-en);
+  font-size: 280px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  animation: riseIn 0.65s 0.02s both var(--ease);
+}
+
+.eyebrow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+
+.eyebrow span::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  margin: 18px 0 24px;
+  font-family: var(--serif-cn);
+  font-size: clamp(46px, 5.5vw, 78px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  animation: riseIn 0.7s 0.08s both var(--ease);
+}
+
+.hero-em {
+  display: inline-block;
+  color: var(--accent);
+  background: linear-gradient(transparent 76%, rgba(232, 194, 100, 0.72) 76%, rgba(232, 194, 100, 0.72) 93%, transparent 93%);
+  padding: 0 0.04em;
+}
+
+.lede {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+  animation: riseIn 0.7s 0.14s both var(--ease);
+}
+
+.hero-note {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 236px;
+  padding-top: 34px;
+  border-top: 1px solid var(--ink);
+  animation: riseIn 0.7s 0.2s both var(--ease);
+}
+
+.hero-note::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(28, 27, 24, 0.28);
+}
+
+.hero-note-title {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.hero-note ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-note li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif-cn);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero-note li span {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.stamp {
+  position: absolute;
+  top: -26px;
+  right: -4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  transform: rotate(9deg);
+  outline: 1px solid rgba(166, 61, 40, 0.55);
+  outline-offset: 3px;
+  background: rgba(239, 231, 216, 0.55);
+}
+
+.stamp span {
+  font-family: var(--serif-cn);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.stamp small {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 6.5px;
+  letter-spacing: 0.16em;
+}
+
+/* ==========================================================================
+   Metrics strip
+   ========================================================================== */
+
+.metrics {
+  width: calc(100% - 80px);
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-top: 4px solid var(--accent);
+  background: rgba(246, 239, 225, 0.17);
+  animation: riseIn 0.6s 0.24s both var(--ease);
+}
+
+.metric {
+  min-width: 0;
+  min-height: 132px;
+  padding: 20px 22px 18px;
+  background: var(--ink);
+  color: var(--cream);
+  transition: background 0.25s ease;
+}
+
+.metric:hover {
+  background: #25231e;
+}
+
+.metric-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  margin: 0;
+  color: rgba(246, 239, 225, 0.76);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.metric-label small {
+  color: rgba(246, 239, 225, 0.56);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.13em;
+}
+
+.metric-value {
+  margin: 10px 0 7px;
+  color: #faf5ea;
+  font-family: var(--serif-en);
+  font-size: 42px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.metric-sub {
+  margin: 0;
+  color: rgba(246, 239, 225, 0.6);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Workspace
+   ========================================================================== */
+
+.workspace,
+.method {
+  scroll-margin-top: 88px;
+}
+
+.workspace {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 32px 40px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 28px;
+  align-items: stretch;
+  animation: riseIn 0.65s 0.3s both var(--ease);
+}
+
+.manuscript-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 588px;
+  height: 100%;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  box-shadow: 7px 7px 0 rgba(28, 27, 24, 0.09);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-kicker.light {
+  color: currentColor;
+  opacity: 0.55;
+}
+
+.card-head h2,
+.panel-head h2,
+.register-head h2 {
+  margin: 5px 0 0;
+  font-family: var(--serif-cn);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.editor-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(28, 27, 24, 0.065);
+}
+
+.editor-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.editor-tab:hover {
+  color: var(--ink);
+}
+
+.editor-tab.is-active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.editor-tab span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(28, 27, 24, 0.08);
+  color: #443d33;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.editor-tab.is-active span {
+  background: var(--accent);
+  color: #fff8ef;
+}
+
+.manuscript-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 432px;
+}
+
+.editor-view,
+.annotated-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 432px;
+}
+
+.editor-view::before,
+.annotated-view::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 30px;
+  width: 1px;
+  background: rgba(166, 61, 40, 0.28);
+  pointer-events: none;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.editor-view:focus-within::before {
+  width: 2px;
+  background: rgba(166, 61, 40, 0.72);
+}
+
+#essayInput {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 432px;
+  padding: 28px 28px 30px 48px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif-en);
+  font-size: 18px;
+  line-height: 1.86;
+  letter-spacing: 0.003em;
+  resize: vertical;
+  caret-color: var(--accent);
+}
+
+#essayInput::placeholder {
+  color: rgba(28, 27, 24, 0.34);
+  font-style: italic;
+}
+
+#essayInput:focus-visible {
+  outline: 1px solid rgba(166, 61, 40, 0.38);
+  outline-offset: -4px;
+}
+
+.drop-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(28, 27, 24, 0.5);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.drop-hint svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.annotated-view {
+  padding: 28px 28px 22px 48px;
+}
+
+.annotated-content {
+  flex: 1;
+  color: var(--ink);
+  font-family: var(--serif-en);
+  font-size: 18px;
+  line-height: 1.86;
+  letter-spacing: 0.003em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.annotated-placeholder {
+  color: rgba(28, 27, 24, 0.4);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1.9;
+}
+
+mark.flag {
+  position: relative;
+  margin: 0 -1px;
+  padding: 1px 3px;
+  border: 0;
+  border-bottom: 1.5px solid var(--accent);
+  border-radius: 1px;
+  background: linear-gradient(transparent 8%, rgba(232, 194, 100, 0.64) 8%, rgba(232, 194, 100, 0.64) 92%, transparent 92%);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+mark.flag::after {
+  content: attr(data-index);
+  margin-left: 2px;
+  color: var(--accent-deep);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  vertical-align: super;
+  line-height: 1;
+}
+
+mark.flag:hover {
+  background: var(--mustard);
+}
+
+.annotated-legend {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.annotated-legend mark.flag {
+  margin: 0 3px 0 0;
+  font-size: 11px;
+  cursor: default;
+}
+
+.annotated-legend mark.flag::after {
+  display: none;
+}
+
+.editor-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 13px 18px 13px 24px;
+  border-top: 1px solid var(--ink);
+  background: rgba(28, 27, 24, 0.028);
+}
+
+.draft-meta {
+  min-width: 0;
+}
+
+.draft-count {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.draft-status {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.draft-status.is-dirty {
+  color: var(--accent);
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn kbd {
+  margin-left: 2px;
+  padding: 1px 4px;
+  border: 1px solid rgba(246, 239, 225, 0.32);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.btn-quiet {
+  padding-inline: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.btn-quiet:not(:disabled):hover {
+  background: rgba(28, 27, 24, 0.075);
+  color: var(--ink);
+}
+
+.btn-ink {
+  padding-inline: 18px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-ink:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.btn-accent {
+  padding-inline: 18px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff8ef;
+}
+
+.btn-accent:not(:disabled):hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.btn-cream {
+  min-height: 44px;
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.btn-cream:not(:disabled):hover {
+  border-color: var(--mustard);
+  background: var(--mustard);
+}
+
+.icon-btn {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Diagnosis
+   ========================================================================== */
+
+.diagnosis {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.readability-card {
+  padding: 22px 26px 24px;
+  border: 1px solid var(--ink);
+  background: var(--sheet-soft);
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.panel-ref {
+  flex: none;
+  margin-top: 3px;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.score-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+}
+
+.score-label small {
+  margin-left: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.score-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.score-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
+
+.score-number {
+  color: var(--ink);
+  font-family: var(--serif-en);
+  font-size: 58px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.score-number.small {
+  font-size: 46px;
+}
+
+.score-outof {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.band-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-height: 25px;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 27, 24, 0.075);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.band-pill::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.band-pill[data-tone="easy"] {
+  background: #dce6d4;
+  color: #2e5236;
+}
+
+.band-pill[data-tone="mid"] {
+  background: var(--mustard-soft);
+  color: #5d4610;
+}
+
+.band-pill[data-tone="hard"] {
+  background: var(--accent-wash);
+  color: var(--accent-deep);
+}
+
+.band-pill[data-tone="neutral"] {
+  background: rgba(28, 27, 24, 0.075);
+  color: var(--muted);
+}
+
+/* Reading-ease scale ------------------------------------------------ */
+
+.ease-scale {
+  position: relative;
+  margin: 28px 0 0;
+  padding-top: 2px;
+}
+
+.scale-track {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+}
+
+.scale-zone {
+  height: 100%;
+}
+
+.scale-zone.z1 { width: 30%; background: #8fa68e; }
+.scale-zone.z2 { width: 20%; background: #b9c59b; }
+.scale-zone.z3 { width: 10%; background: #e3d18f; }
+.scale-zone.z4 { width: 10%; background: var(--mustard); }
+.scale-zone.z5 { width: 10%; background: #dc9d68; }
+.scale-zone.z6 { width: 10%; background: #c77255; }
+.scale-zone.z7 { width: 10%; background: var(--accent); }
+
+.scale-marker,
+.fk-marker {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: 0 0 0 2px rgba(251, 247, 239, 0.85);
+  opacity: 0;
+  transition: left 0.55s var(--ease), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ease-scale.is-ready .scale-marker,
+.fk-scale.is-ready .fk-marker {
+  opacity: 1;
+}
+
+.scale-ticks {
+  position: relative;
+  height: 15px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.scale-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.scale-ticks span:nth-child(1) { left: 0; transform: none; }
+.scale-ticks span:nth-child(2) { left: 30%; }
+.scale-ticks span:nth-child(3) { left: 50%; }
+.scale-ticks span:nth-child(4) { left: 70%; }
+.scale-ticks span:nth-child(5) { left: 90%; }
+.scale-ticks span:nth-child(6) { left: 100%; transform: translateX(-100%); }
+
+.scale-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.score-desc {
+  min-height: 42px;
+  margin: 15px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--mustard);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.score-desc.is-empty {
+  border-left-color: var(--line);
+  color: var(--muted);
+}
+
+/* FK grade scale ----------------------------------------------------- */
+
+.fk-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.fk-scale {
+  position: relative;
+  margin-top: 24px;
+  height: 15px;
+}
+
+.fk-track {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border: 1px solid rgba(28, 27, 24, 0.42);
+  background: rgba(28, 27, 24, 0.07);
+}
+
+.fk-band-target {
+  position: absolute;
+  top: 1px;
+  left: 55.555%;
+  width: 33.333%;
+  height: 14px;
+  border: 1px solid rgba(166, 61, 40, 0.28);
+  background: rgba(232, 194, 100, 0.56);
+}
+
+.fk-scale .scale-ticks {
+  margin-top: 23px;
+}
+
+.fk-scale .scale-ticks span:nth-child(2) { left: 33.333%; }
+.fk-scale .scale-ticks span:nth-child(3) { left: 66.666%; }
+.fk-scale .scale-ticks span:nth-child(4) { left: 100%; transform: translateX(-100%); }
+
+.fk-block .score-desc {
+  margin-top: 16px;
+}
+
+/* Register card ------------------------------------------------------ */
+
+.register-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 26px 22px;
+  border: 1px solid var(--ink);
+  background:
+    radial-gradient(420px 240px at 100% 0%, rgba(232, 194, 100, 0.12), transparent 65%),
+    var(--forest);
+  color: var(--cream);
+  box-shadow: 7px 7px 0 rgba(28, 27, 24, 0.1);
+}
+
+.register-card::after {
+  content: "R";
+  position: absolute;
+  right: -10px;
+  bottom: -66px;
+  color: rgba(246, 239, 225, 0.055);
+  font-family: var(--serif-en);
+  font-size: 230px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.register-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.register-card :focus-visible {
+  outline-color: var(--mustard);
+}
+
+.register-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(246, 239, 225, 0.22);
+}
+
+.register-chip {
+  flex: none;
+  margin-top: 2px;
+  padding: 3px 9px;
+  border: 1px solid rgba(246, 239, 225, 0.28);
+  border-radius: 999px;
+  color: rgba(246, 239, 225, 0.68);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.register-score-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin-top: 20px;
+}
+
+.register-score {
+  color: #fdf8ed;
+  font-family: var(--serif-en);
+  font-size: 70px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+.register-denom {
+  color: rgba(246, 239, 225, 0.52);
+  font-size: 13px;
+}
+
+.register-band {
+  align-self: center;
+  margin-left: 7px;
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 194, 100, 0.3);
+  border-radius: 999px;
+  background: rgba(232, 194, 100, 0.14);
+  color: #f2dc9d;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.register-bar {
+  height: 8px;
+  margin: 18px 0 12px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(246, 239, 225, 0.14);
+}
+
+.register-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d9875e, #efcf82);
+  transition: width 0.55s var(--ease);
+}
+
+.register-desc {
+  min-height: 42px;
+  margin: 0;
+  color: rgba(246, 239, 225, 0.74);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.register-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 18px;
+}
+
+.register-breakdown span {
+  padding: 5px 9px;
+  border: 1px solid rgba(246, 239, 225, 0.16);
+  border-radius: 2px;
+  color: rgba(246, 239, 225, 0.62);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.register-breakdown b {
+  margin-left: 3px;
+  color: #fbf6ea;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.register-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(246, 239, 225, 0.16);
+}
+
+.register-actions .btn {
+  flex: 1 1 190px;
+}
+
+.register-footnote {
+  color: rgba(246, 239, 225, 0.62);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Issues / marginalia
+   ========================================================================== */
+
+.issues-section {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 58px 40px 10px;
+}
+
+.issues-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-bottom: 22px;
+}
+
+.issues-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 6px 0 0;
+  font-family: var(--serif-cn);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.issue-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff8ef;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: transform 0.25s var(--ease);
+}
+
+.issue-badge.is-bump {
+  transform: scale(1.12);
+}
+
+.issues-sub {
+  max-width: 620px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.issues-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.issues-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 42px 24px 44px;
+  border: 1px dashed rgba(28, 27, 24, 0.34);
+  border-radius: 2px;
+  background: rgba(251, 247, 239, 0.42);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-art {
+  width: 108px;
+  height: 86px;
+  margin-bottom: 5px;
+  color: rgba(28, 27, 24, 0.36);
+}
+
+.issues-empty h3 {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--serif-cn);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.issues-empty p {
+  max-width: 450px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+.issues-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.issues-grid > * {
+  min-width: 0;
+}
+
+.issue-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 17px 19px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--sheet);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  animation: cardIn 0.4s both var(--ease);
+}
+
+.issue-card:hover {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 rgba(28, 27, 24, 0.075);
+}
+
+.issue-card.is-flash {
+  animation: flashCard 1.25s ease;
+}
+
+.issue-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.issue-no {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.issue-cat {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.issue-sentence {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.issue-term {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif-en);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.issue-term .arrow {
+  margin: 0 5px;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.issue-term .to {
+  color: var(--accent-deep);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.issue-context {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 2px solid var(--mustard);
+  border-radius: 0 2px 2px 0;
+  background: rgba(28, 27, 24, 0.045);
+  color: var(--ink-soft);
+  font-family: var(--serif-en);
+  font-size: 14px;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+.issue-context mark {
+  padding: 0 2px;
+  border-bottom: 1px solid var(--accent);
+  background: var(--mustard-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.issue-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.issue-note span {
+  margin-right: 6px;
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.option-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.option-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid rgba(28, 27, 24, 0.27);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--serif-en);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.option-chip small {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.option-chip:hover {
+  border-color: var(--ink);
+  background: rgba(28, 27, 24, 0.045);
+}
+
+.option-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.option-chip[aria-pressed="true"] small {
+  color: rgba(246, 239, 225, 0.64);
+}
+
+.option-chip[aria-pressed="true"]:hover {
+  background: var(--ink-soft);
+}
+
+.issue-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 1px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.issue-foot-hint {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.btn-replace {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 3px 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(166, 61, 40, 0.4);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-replace svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+
+.btn-replace:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.btn-replace:hover svg {
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Method
+   ========================================================================== */
+
+.method {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 62px auto 0;
+  padding: 38px 40px 54px;
+  border-top: 1px solid var(--ink);
+}
+
+.method::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  background: rgba(28, 27, 24, 0.3);
+}
+
+.method-head {
+  margin-bottom: 28px;
+}
+
+.method-head h2 {
+  margin: 7px 0 0;
+  font-family: var(--serif-cn);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px;
+}
+
+.method-item {
+  padding-left: 18px;
+  border-left: 1px solid var(--line-strong);
+  min-width: 0;
+}
+
+.method-no {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.method-item h3 {
+  margin: 7px 0 11px;
+  font-family: var(--serif-cn);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.method-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+
+.method-item p + p {
+  margin-top: 9px;
+}
+
+.method-item code {
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(28, 27, 24, 0.07);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.method-item em {
+  color: var(--ink);
+  font-family: var(--serif-en);
+  font-size: 13px;
+}
+
+.method-item .formula {
+  padding: 8px 10px;
+  border-left: 2px solid var(--mustard);
+  background: rgba(28, 27, 24, 0.04);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Footer, overlays, toast
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--ink);
+  background: rgba(230, 220, 201, 0.5);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 40px;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+}
+
+.footer-brand {
+  color: var(--ink-soft);
+  font-family: var(--serif-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.footer-brand i {
+  margin: 0 4px;
+  color: var(--accent);
+  font-style: normal;
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(28, 27, 24, 0.8);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.drop-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: min(560px, 100%);
+  padding: 54px 32px;
+  border: 1.5px dashed rgba(246, 239, 225, 0.6);
+  color: var(--cream);
+  text-align: center;
+}
+
+.drop-overlay-inner svg {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 5px;
+  fill: none;
+  stroke: var(--mustard);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drop-overlay-inner strong {
+  font-family: var(--serif-cn);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.drop-overlay-inner span {
+  color: rgba(246, 239, 225, 0.65);
+  font-size: 12px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 350;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border: 1px solid rgba(246, 239, 225, 0.16);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+  transition: opacity 0.24s ease, transform 0.24s var(--ease);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.noscript {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 500;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flashCard {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(166, 61, 40, 0);
+    border-color: var(--line-strong);
+  }
+  18%,
+  62% {
+    box-shadow: 0 0 0 4px rgba(166, 61, 40, 0.2);
+    border-color: var(--accent);
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hero::before {
+    right: 260px;
+    font-size: 230px;
+  }
+
+  .workspace {
+    gap: 22px;
+  }
+
+  .readability-card,
+  .register-card {
+    padding-inline: 22px;
+  }
+
+  #essayInput {
+    padding-right: 22px;
+    padding-left: 44px;
+  }
+
+  .annotated-view {
+    padding-right: 22px;
+    padding-left: 44px;
+  }
+
+  .editor-foot {
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    padding-top: 48px;
+    gap: 32px;
+  }
+
+  .hero-note {
+    width: 210px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnosis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .register-actions {
+    margin-top: auto;
+  }
+
+  .method-grid {
+    gap: 26px;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero::before {
+    display: none;
+  }
+
+  .hero-note {
+    display: none;
+  }
+
+  .hero {
+    padding-bottom: 34px;
+  }
+
+  .lede {
+    max-width: 660px;
+  }
+
+  .issues-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .method-item {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header-inner {
+    min-height: 66px;
+    padding: 0 22px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+
+  .brand-copy strong {
+    font-size: 17px;
+  }
+
+  .brand-copy small {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+  }
+
+  .header-meta {
+    gap: 14px;
+  }
+
+  .header-link {
+    font-size: 11.5px;
+  }
+
+  .hero {
+    padding: 38px 22px 30px;
+  }
+
+  .hero h1 {
+    margin: 14px 0 18px;
+  }
+
+  .eyebrow {
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .eyebrow span::after {
+    width: 18px;
+  }
+
+  .lede {
+    font-size: 14.5px;
+    line-height: 1.85;
+  }
+
+  .metrics {
+    width: calc(100% - 44px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    min-height: 112px;
+    padding: 16px 17px 14px;
+  }
+
+  .metric:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .metric-value {
+    font-size: 36px;
+    margin: 8px 0 6px;
+  }
+
+  .workspace {
+    padding: 24px 22px 0;
+    gap: 18px;
+  }
+
+  .manuscript-card {
+    min-height: 0;
+    box-shadow: 5px 5px 0 rgba(28, 27, 24, 0.08);
+  }
+
+  .card-head {
+    padding: 16px 16px 14px;
+  }
+
+  .card-head h2,
+  .panel-head h2,
+  .register-head h2 {
+    font-size: 22px;
+  }
+
+  .panel-head {
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+  }
+
+  .manuscript-body,
+  .editor-view,
+  .annotated-view {
+    min-height: 330px;
+  }
+
+  #essayInput {
+    min-height: 330px;
+    padding: 22px 18px 36px 40px;
+    font-size: 17px;
+    line-height: 1.82;
+  }
+
+  .editor-view::before,
+  .annotated-view::before {
+    left: 24px;
+  }
+
+  .annotated-view {
+    padding: 22px 18px 18px 40px;
+  }
+
+  .annotated-content {
+    font-size: 17px;
+    line-height: 1.82;
+  }
+
+  .drop-hint {
+    display: none;
+  }
+
+  .editor-foot {
+    padding: 12px 12px 12px 16px;
+  }
+
+  .editor-actions {
+    gap: 2px;
+  }
+
+  .diagnosis {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .readability-card,
+  .register-card {
+    padding: 20px 18px 20px;
+    box-shadow: 5px 5px 0 rgba(28, 27, 24, 0.08);
+  }
+
+  .score-number {
+    font-size: 52px;
+  }
+
+  .score-number.small {
+    font-size: 42px;
+  }
+
+  .register-score {
+    font-size: 62px;
+  }
+
+  .issues-section {
+    padding: 44px 22px 6px;
+  }
+
+  .issues-head {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .issues-head h2 {
+    font-size: 31px;
+  }
+
+  .issues-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .issues-actions .btn-accent {
+    flex: 1;
+    margin-left: 8px;
+  }
+
+  .issue-card {
+    padding: 15px 15px 13px;
+  }
+
+  .method {
+    margin-top: 48px;
+    padding: 32px 22px 42px;
+  }
+
+  .method::before {
+    left: 22px;
+    right: 22px;
+  }
+
+  .method-head h2 {
+    font-size: 28px;
+  }
+
+  .footer-inner {
+    padding: 18px 22px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .privacy-note {
+    display: none;
+  }
+
+  .header-meta {
+    gap: 0;
+  }
+
+  .hero h1 {
+    letter-spacing: -0.05em;
+  }
+
+  .editor-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .draft-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .draft-status {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .editor-actions {
+    justify-content: space-between;
+  }
+
+  .editor-actions .btn-quiet {
+    padding-inline: 8px;
+  }
+
+  .editor-actions .btn-ink {
+    margin-left: auto;
+  }
+
+  .editor-actions .btn-ink kbd {
+    display: none;
+  }
+
+  .card-head {
+    align-items: center;
+  }
+
+  .editor-tab {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .score-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .score-main {
+    justify-content: flex-start;
+  }
+
+  .band-pill {
+    margin-left: 2px;
+  }
+
+  .register-score-row {
+    gap: 4px 6px;
+  }
+
+  .register-band {
+    margin-left: 2px;
+  }
+
+  .issues-actions .btn {
+    padding-inline: 14px;
+  }
+
+  .issue-foot-hint {
+    display: none;
+  }
+
+  .issue-foot {
+    justify-content: flex-end;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .toast {
+    border-radius: 18px;
+    line-height: 1.6;
+  }
+
+  .workspace,
+  .method {
+    scroll-margin-top: 76px;
+  }
+}
+
+@media (max-width: 390px) {
+  .metric {
+    padding: 14px 14px 12px;
+  }
+
+  .metric-value {
+    font-size: 32px;
+  }
+
+  .metric-label small {
+    display: none;
+  }
+
+  .editor-actions {
+    gap: 0;
+  }
+
+  .btn {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .option-chip {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#workspace">跳到审读台</a>
@@ -290,5 +2741,1507 @@
   <noscript>
     <div class="noscript">此工具需要启用 JavaScript 才能在本地完成文本分析与批注。</div>
   </noscript>
+
+  <script>
+/* Register lexicon — shared by the local analysis engine. */
+(function () {
+  'use strict';
+
+  var MIN_WORDS = 10;
+  var MAX_CHARS = 120000;
+
+  var SAMPLE_TEXT = 'Nowadays, a lot of students think that good academic writing simply means using long and difficult words. I think that this view is misleading, and it doesn\u2019t really help writers make their arguments clearer. A strong essay should begin with a precise question, talk about the available evidence, and make sure that every claim is supported. Writers can\u2019t rely on personal experience alone; they need to look into the issue from several perspectives. A bit of planning often makes a big difference to the final draft.';
+
+  var CONTRACTION_NOTE = '学术写作通常避免缩合形式；展开后请检查主谓一致与时态。';
+  var AMBIGUOUS_NOTE = '展开缩合形式；it\u2019s / that\u2019s / there\u2019s 需先判断是 is 还是 has。';
+
+  function contraction(id, pattern, text, note) {
+    return {
+      id: id,
+      category: '缩合形式',
+      group: 'contraction',
+      weight: 0.5,
+      pattern: pattern,
+      options: [{ text: text, tag: '' }],
+      note: note || CONTRACTION_NOTE
+    };
+  }
+
+  var TERMS = [
+    /* ---------------- Informal phrases ---------------- */
+    {
+      id: 'nowadays',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.1,
+      pattern: '\\bnowadays\\b',
+      options: [{ text: 'in contemporary society', tag: '语境状语' }, { text: 'at present', tag: '时间状语' }],
+      note: '议论文开头常见的时间口语词；可改为更正式的时间或语境状语，并保留原句后面的逗号。'
+    },
+    {
+      id: 'a lot of',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.1,
+      pattern: '\\ba lot of\\b',
+      options: [{ text: 'a substantial number of', tag: '可数' }, { text: 'a considerable amount of', tag: '不可数' }, { text: 'numerous', tag: '可数' }],
+      note: '按后接名词的可数性选择：可数复数用 a substantial number of，不可数名词用 a considerable amount of。'
+    },
+    {
+      id: 'lots of',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\blots of\\b',
+      options: [{ text: 'numerous', tag: '可数' }, { text: 'a considerable amount of', tag: '不可数' }, { text: 'a wide range of', tag: '可数' }],
+      note: '口语化量词；先判断后面名词是否可数，再选择对应表达。'
+    },
+    {
+      id: 'a lot',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1,
+      pattern: '\\ba lot\\b(?!\\s+of\\b)',
+      options: [{ text: 'considerably', tag: '' }, { text: 'substantially', tag: '' }, { text: 'frequently', tag: '频率' }],
+      note: '作副词时偏口语；按语境选择“程度”或“频率”含义。'
+    },
+    {
+      id: 'a bit of',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\ba bit of\\b',
+      options: [{ text: 'a modest amount of', tag: '' }, { text: 'a limited degree of', tag: '' }],
+      note: '模糊量词；学术写作中可改为更明确的量度，或直接给出具体数量。'
+    },
+    {
+      id: 'a bit',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\ba bit\\b(?!\\s+of\\b)',
+      options: [{ text: 'slightly', tag: '' }, { text: 'somewhat', tag: '' }],
+      note: '作程度状语时偏口语；按搭配选择 slightly 或 somewhat。'
+    },
+    {
+      id: 'i think',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.1,
+      pattern: '\\bi think\\b(?:\\s+that)?',
+      options: [{ text: 'it is arguable that', tag: '学术论断' }, { text: 'this paper contends that', tag: '论文立场' }],
+      note: '将第一人称主观判断转为可论证的学术立场；若并非论文写作，也可直接陈述论点。'
+    },
+    {
+      id: 'in my opinion',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.1,
+      pattern: '\\bin my opinion\\b,?',
+      options: [{ text: 'it is arguable that', tag: '学术论断' }, { text: 'the evidence suggests that', tag: '证据导向' }],
+      note: '把个人意见包装成可检验的论断；替换时会同时处理后面的逗号。'
+    },
+    {
+      id: 'talk about',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\btalk about\\b',
+      options: [{ text: 'discuss', tag: '' }, { text: 'examine', tag: '' }, { text: 'address', tag: '' }],
+      note: 'discuss 是及物动词，替换后不要再保留 about。'
+    },
+    {
+      id: 'look into',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\blook into\\b',
+      options: [{ text: 'investigate', tag: '' }, { text: 'examine', tag: '' }, { text: 'explore', tag: '' }],
+      note: '偏口语的动词短语；investigate 更适合研究语境，examine 更中性。'
+    },
+    {
+      id: 'make sure',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\bmake sure\\b',
+      options: [{ text: 'ensure', tag: '' }, { text: 'verify', tag: '' }, { text: 'confirm', tag: '' }],
+      note: '后接 that 从句时 ensure that 最自然；若是 make sure of，请改用 verify。'
+    },
+    {
+      id: 'come up with',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\bcome up with\\b',
+      options: [{ text: 'devise', tag: '' }, { text: 'formulate', tag: '' }, { text: 'develop', tag: '' }],
+      note: '口语动词短语；formulate 适合搭配 argument / framework / question。'
+    },
+    {
+      id: 'deal with',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\bdeal with\\b',
+      options: [{ text: 'address', tag: '' }, { text: 'examine', tag: '' }, { text: 'manage', tag: '' }],
+      note: 'address 适合“处理议题/问题”；manage 更强调“应对、管理”。'
+    },
+    {
+      id: 'find out',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\bfind out\\b',
+      options: [{ text: 'determine', tag: '' }, { text: 'ascertain', tag: '' }, { text: 'identify', tag: '' }],
+      note: '研究语境中常用 determine / ascertain；identify 强调“识别出”。'
+    },
+    {
+      id: 'put off',
+      category: '口语短语',
+      group: 'phrase',
+      weight: 1.05,
+      pattern: '\\bput off\\b',
+      options: [{ text: 'postpone', tag: '' }, { text: 'defer', tag: '' }],
+      note: 'postpone 最常用；defer 更正式，常用于决定、审议或支付。'
+    },
+    {
+      id: 'maybe',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bmaybe\\b',
+      options: [{ text: 'possibly', tag: '' }, { text: 'perhaps', tag: '' }],
+      note: '口语化模糊限制语；学术写作中可改为 possibly / perhaps，或使用情态动词。'
+    },
+    {
+      id: 'really',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\breally\\b',
+      options: [{ text: 'markedly', tag: '' }, { text: 'considerably', tag: '' }, { text: 'particularly', tag: '' }],
+      note: '程度副词偏口语；按搭配选择，或直接删去，让论断更克制。'
+    },
+    {
+      id: 'actually',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bactually\\b',
+      options: [{ text: 'indeed', tag: '' }, { text: 'in fact', tag: '' }],
+      note: '句首或句中常作填充词；若并非转折强调，可直接删除。'
+    },
+    {
+      id: 'basically',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bbasically\\b',
+      options: [{ text: 'fundamentally', tag: '' }, { text: 'essentially', tag: '' }],
+      note: '口语中常作填充词；只有在确实表达“根本上/本质上”时才保留替换。'
+    },
+    {
+      id: 'totally',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\btotally\\b',
+      options: [{ text: 'entirely', tag: '' }, { text: 'wholly', tag: '' }],
+      note: '绝对化口语副词；学术写作中也应检查论断是否过强。'
+    },
+    {
+      id: 'good',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bgood\\b',
+      options: [{ text: 'effective', tag: '' }, { text: 'rigorous', tag: '' }, { text: 'valuable', tag: '' }],
+      note: '宽泛评价词；请按语境选择更精确的形容词，或直接说明“好在哪里”。'
+    },
+    {
+      id: 'bad',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bbad\\b',
+      options: [{ text: 'adverse', tag: '' }, { text: 'detrimental', tag: '' }, { text: 'unfavorable', tag: '' }],
+      note: '宽泛评价词；adverse 常搭配 effect / conditions，detrimental 强调有害。'
+    },
+    {
+      id: 'big',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bbig\\b',
+      options: [{ text: 'substantial', tag: '' }, { text: 'considerable', tag: '' }, { text: 'significant', tag: '' }],
+      note: '口语化大词；学术写作中优先选择能说明“程度或意义”的形容词。'
+    },
+    {
+      id: 'huge',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bhuge\\b',
+      options: [{ text: 'substantial', tag: '' }, { text: 'considerable', tag: '' }, { text: 'enormous', tag: '' }],
+      note: '程度夸张的口语词；需要更克制的学术表达，除非确实强调极大差异。'
+    },
+    {
+      id: 'things',
+      category: '模糊表达',
+      group: 'vague',
+      weight: 0.85,
+      pattern: '\\bthings\\b',
+      options: [{ text: 'factors', tag: '' }, { text: 'aspects', tag: '' }, { text: 'issues', tag: '' }],
+      note: '语义宽泛；优先直接写明具体对象，再考虑 factors / aspects / issues。'
+    },
+
+    /* ---------------- Contractions ---------------- */
+    contraction("don't", "\\bdon['\u2019]t\\b", 'do not'),
+    contraction("doesn't", "\\bdoesn['\u2019]t\\b", 'does not'),
+    contraction("didn't", "\\bdidn['\u2019]t\\b", 'did not'),
+    contraction("isn't", "\\bisn['\u2019]t\\b", 'is not'),
+    contraction("aren't", "\\baren['\u2019]t\\b", 'are not'),
+    contraction("wasn't", "\\bwasn['\u2019]t\\b", 'was not'),
+    contraction("weren't", "\\bweren['\u2019]t\\b", 'were not'),
+    contraction("can't", "\\bcan['\u2019]t\\b", 'cannot', 'cannot 通常连写为一个词；展开后请检查语气是否仍然自然。'),
+    contraction("couldn't", "\\bcouldn['\u2019]t\\b", 'could not'),
+    contraction("won't", "\\bwon['\u2019]t\\b", 'will not'),
+    contraction("wouldn't", "\\bwouldn['\u2019]t\\b", 'would not'),
+    contraction("shouldn't", "\\bshouldn['\u2019]t\\b", 'should not'),
+    contraction("haven't", "\\bhaven['\u2019]t\\b", 'have not'),
+    contraction("hasn't", "\\bhasn['\u2019]t\\b", 'has not'),
+    contraction("hadn't", "\\bhadn['\u2019]t\\b", 'had not'),
+    contraction("it's", "\\bit['\u2019]s\\b", 'it is', AMBIGUOUS_NOTE),
+    contraction("that's", "\\bthat['\u2019]s\\b", 'that is', AMBIGUOUS_NOTE),
+    contraction("there's", "\\bthere['\u2019]s\\b", 'there is', AMBIGUOUS_NOTE),
+    contraction("we're", "\\bwe['\u2019]re\\b", 'we are'),
+    contraction("they're", "\\bthey['\u2019]re\\b", 'they are'),
+    contraction("you're", "\\byou['\u2019]re\\b", 'you are'),
+    contraction("i'm", "\\bi['\u2019]m\\b", 'I am'),
+    contraction("i've", "\\bi['\u2019]ve\\b", 'I have'),
+    contraction("we've", "\\bwe['\u2019]ve\\b", 'we have'),
+    contraction("they've", "\\bthey['\u2019]ve\\b", 'they have'),
+    contraction("i'd", "\\bi['\u2019]d\\b", 'I would', 'I\u2019d 可能是 I would 或 I had，请按语义确认后再替换。'),
+    contraction("we'd", "\\bwe['\u2019]d\\b", 'we would', 'we\u2019d 可能是 we would 或 we had，请按语义确认后再替换。'),
+    contraction("i'll", "\\bi['\u2019]ll\\b", 'I will'),
+    contraction("we'll", "\\bwe['\u2019]ll\\b", 'we will'),
+    contraction("let's", "\\blet['\u2019]s\\b", 'let us', 'let us 更正式；若只是口语过渡，建议直接改写句子以避免命令口吻。'),
+    contraction("mustn't", "\\bmustn['\u2019]t\\b", 'must not')
+  ];
+
+  window.RegisterLexicon = {
+    MIN_WORDS: MIN_WORDS,
+    MAX_CHARS: MAX_CHARS,
+    SAMPLE_TEXT: SAMPLE_TEXT,
+    TERMS: TERMS
+  };
+})();
+
+  </script>
+  <script>
+/* Register analysis engine — metrics, readability formulas, register detection. */
+(function () {
+  'use strict';
+
+  var LEX = window.RegisterLexicon;
+  var TERMS = LEX.TERMS;
+  var MIN_WORDS = LEX.MIN_WORDS;
+
+  var TERM_INDEX = new Map();
+  TERMS.forEach(function (term, index) { TERM_INDEX.set(term, index); });
+
+  /* Longest patterns first so "a lot of" is consumed before "a lot". */
+  var ORDERED = TERMS
+    .map(function (term, index) { return { term: term, index: index }; })
+    .sort(function (a, b) { return b.term.pattern.length - a.term.pattern.length; });
+
+  var MASTER_REGEX = new RegExp(
+    ORDERED.map(function (entry) { return '(?<t' + entry.index + '>' + entry.term.pattern + ')'; }).join('|'),
+    'gi'
+  );
+
+  var UNCOUNTABLE = new Set([
+    'information', 'research', 'evidence', 'money', 'time', 'water', 'work', 'knowledge',
+    'advice', 'equipment', 'software', 'traffic', 'progress', 'literature', 'attention',
+    'energy', 'furniture', 'homework', 'news', 'feedback', 'education', 'access', 'support',
+    'help', 'luck', 'food', 'wealth', 'poverty', 'violence', 'pollution', 'transport',
+    'transportation', 'behaviour', 'behavior', 'material', 'rubbish', 'garbage', 'patience',
+    'data', 'money', 'research'
+  ]);
+
+  var PLURAL_IRREGULAR = new Set(['people', 'children', 'women', 'men', 'police', 'cattle', 'criteria', 'phenomena']);
+
+  var SYLLABLE_EXCEPTIONS = {
+    people: 2, business: 2, businesses: 3, every: 2, vegetable: 3, comfortable: 3,
+    really: 3, create: 2, creates: 2, created: 3, creating: 3, creation: 3,
+    idea: 3, ideas: 3, area: 3, areas: 3, science: 2, sciences: 3,
+    being: 2, doing: 2, going: 2, evening: 2, quiet: 2, quite: 1, queue: 1,
+    ratio: 3, ratios: 3, various: 3, previous: 3, obvious: 3, serious: 3,
+    experience: 4, experiences: 4, experienced: 4, recipe: 3, recipes: 3,
+    poem: 2, poems: 2, poetry: 3,
+    something: 2, sometimes: 2, someone: 2, everyone: 3, everything: 3, everybody: 4,
+    therefore: 2, values: 2, issues: 2, argues: 2, continues: 3, influences: 4
+  };
+
+  var WORD_RE = /[A-Za-z]+(?:['\u2019\-][A-Za-z]+)*/g;
+  var DOT_MASK = '\u0001';
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function normApos(value) {
+    return String(value).replace(/\u2019/g, "'");
+  }
+
+  function round1(value) {
+    return Math.round(value * 10) / 10;
+  }
+
+  /* ------------------------------------------------------------------------
+     Syllables
+     ------------------------------------------------------------------------ */
+
+  function countSyllablesInPart(rawWord) {
+    var w = String(rawWord).toLowerCase().replace(/[^a-z]/g, '');
+    if (!w) return 0;
+    if (Object.prototype.hasOwnProperty.call(SYLLABLE_EXCEPTIONS, w)) {
+      return SYLLABLE_EXCEPTIONS[w];
+    }
+    if (w.length <= 3) return 1;
+
+    var extra = 0;
+
+    if (/[^aeiouy]le$/.test(w)) {
+      /* table, people, simple */
+      extra = 1;
+      w = w.slice(0, -2);
+    } else if (/(?:s|x|z|ch|sh|g)es$/.test(w)) {
+      /* boxes, watches, changes */
+      extra = 1;
+      w = w.slice(0, -2);
+    } else if (/[td]ed$/.test(w)) {
+      /* wanted, needed, decided */
+      extra = 1;
+      w = w.slice(0, -2);
+    } else if (/[^aeiouy]ed$/.test(w)) {
+      /* walked, jumped */
+      w = w.slice(0, -2);
+    } else {
+      /* silent final e; "makes" -> "ma", "played" -> "play" */
+      w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');
+    }
+
+    w = w.replace(/^y/, '');
+    var groups = w.match(/[aeiouy]+/g);
+    return Math.max(1, (groups ? groups.length : 0) + extra);
+  }
+
+  function countSyllablesInToken(token) {
+    var core = normApos(token).replace(/'s$/i, '');
+    var parts = core.split('-').filter(Boolean);
+    if (!parts.length) return 1;
+    return parts.reduce(function (sum, part) {
+      return sum + Math.max(1, countSyllablesInPart(part));
+    }, 0);
+  }
+
+  /* ------------------------------------------------------------------------
+     Sentences (with character offsets, so each issue knows its sentence)
+     ------------------------------------------------------------------------ */
+
+  function getSentenceSpans(text) {
+    if (!text) return [];
+
+    var masked = text
+      .replace(/\b(?:e\.g|i\.e)\./gi, function (m) { return m.replace(/\./g, DOT_MASK); })
+      .replace(/\b(?:U\.S|U\.K|Ph\.D|M\.A|B\.A|a\.m|p\.m)\./gi, function (m) { return m.replace(/\./g, DOT_MASK); })
+      .replace(/\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|Fig|Eq|No|Vol|pp|p|Ch|al|cf|ibid)\./gi, function (m) {
+        return m.slice(0, -1) + DOT_MASK;
+      })
+      .replace(/(\d)\.(\d)/g, '$1' + DOT_MASK + '$2');
+
+    var spans = [];
+    var n = masked.length;
+    var segStart = 0;
+    var i = 0;
+
+    function pushSpan(start, end) {
+      if (/[A-Za-z]/.test(text.slice(start, end))) {
+        spans.push({ start: start, end: end });
+      }
+    }
+
+    while (i < n) {
+      var ch = masked[i];
+      if (ch === '.' || ch === '!' || ch === '?') {
+        var j = i + 1;
+        while (j < n && /[.!?]/.test(masked[j])) j += 1;
+        while (j < n && /["'\u201d\u2019)\]]/.test(masked[j])) j += 1;
+        pushSpan(segStart, j);
+        segStart = j;
+        i = j;
+      } else {
+        i += 1;
+      }
+    }
+    pushSpan(segStart, n);
+    return spans;
+  }
+
+  /* ------------------------------------------------------------------------
+     Register detection
+     ------------------------------------------------------------------------ */
+
+  function chooseDefault(term, text, matchEnd) {
+    if (term.id !== 'a lot of' && term.id !== 'lots of') return 0;
+    var rest = text.slice(matchEnd);
+    var next = rest.match(/^\s+([A-Za-z][A-Za-z'\u2019-]*)/);
+    if (!next) return 1;
+    var word = next[1].toLowerCase();
+    if (UNCOUNTABLE.has(word)) return 1;
+    if (PLURAL_IRREGULAR.has(word) || (/[^s]s$/.test(word))) return 0;
+    return 1;
+  }
+
+  function detectIssues(text, spans) {
+    var issues = [];
+    if (!text) return issues;
+
+    MASTER_REGEX.lastIndex = 0;
+    var match;
+    while ((match = MASTER_REGEX.exec(text)) !== null) {
+      if (!match[0]) {
+        MASTER_REGEX.lastIndex += 1;
+        continue;
+      }
+      var groups = match.groups || {};
+      var termIndex = -1;
+      var keys = Object.keys(groups);
+      for (var k = 0; k < keys.length; k += 1) {
+        if (groups[keys[k]] !== undefined) {
+          termIndex = Number(keys[k].slice(1));
+          break;
+        }
+      }
+      if (termIndex < 0) continue;
+
+      var term = TERMS[termIndex];
+      var start = match.index;
+      var end = start + match[0].length;
+
+      var sentenceNumber = 1;
+      for (var s = 0; s < spans.length; s += 1) {
+        if (start >= spans[s].start && start < spans[s].end) {
+          sentenceNumber = s + 1;
+          break;
+        }
+      }
+
+      issues.push({
+        start: start,
+        end: end,
+        text: match[0],
+        term: term,
+        termIndex: termIndex,
+        optionIndex: chooseDefault(term, text, end),
+        sentenceNumber: sentenceNumber
+      });
+    }
+
+    return issues;
+  }
+
+  /* ------------------------------------------------------------------------
+     Bands / interpretation
+     ------------------------------------------------------------------------ */
+
+  function getEaseBand(score) {
+    if (score >= 90) {
+      return { label: '非常容易', en: 'Very Easy', tone: 'easy', desc: '句子短、词形简单，接近日常说明文。若用于学术写作，可适当增加论证密度与限定语。' };
+    }
+    if (score >= 80) {
+      return { label: '容易', en: 'Easy', tone: 'easy', desc: '阅读门槛低，适合导论或面向大众的说明文字；学术论文可增加必要的限定与例证。' };
+    }
+    if (score >= 70) {
+      return { label: '较容易', en: 'Fairly Easy', tone: 'easy', desc: '行文清晰、节奏轻快，适合课程导论或通识阅读；论证复杂时可适度提升句间衔接。' };
+    }
+    if (score >= 60) {
+      return { label: '标准', en: 'Standard', tone: 'mid', desc: '清晰易读的标准英语，适合通识说明文与本科课程作业，长句比例适中。' };
+    }
+    if (score >= 50) {
+      return { label: '较难', en: 'Fairly Difficult', tone: 'mid', desc: '句式与词汇已具一定学术密度，适合大学阶段读者；可检查长句是否影响清晰度。' };
+    }
+    if (score >= 30) {
+      return { label: '困难', en: 'Difficult', tone: 'hard', desc: '阅读门槛较高，常见于专业论文；若面向低年级读者，建议拆分长句、解释关键术语。' };
+    }
+    return { label: '非常困难', en: 'Very Confusing', tone: 'hard', desc: '文本非常艰深。除非读者具备专业背景，否则建议缩短句子并降低抽象名词密度。' };
+  }
+
+  function getFkBand(grade) {
+    if (grade <= 5) return { label: '小学高年级', note: '低于 10–16 的学术说明文参考区间，文本偏易读。' };
+    if (grade <= 8) return { label: '初中', note: '低于 10–16 的学术说明文参考区间，文本偏易读。' };
+    if (grade <= 12) return { label: '高中', note: '接近 10–16 学术说明文参考区间的下沿。' };
+    if (grade <= 16) return { label: '大学本科', note: '位于 10–16 的学术说明文参考区间。' };
+    return { label: '研究生及以上', note: '高于 10–16 的参考区间，需留意句子密度与术语负荷。' };
+  }
+
+  function getRegisterBand(score) {
+    if (score >= 90) {
+      return { label: '语域清晰', desc: '表达总体正式、克制，符合学术写作的语域期待。' };
+    }
+    if (score >= 75) {
+      return { label: '基本正式', desc: '仍有少量口语痕迹；处理高权重短语后会更稳定。' };
+    }
+    if (score >= 60) {
+      return { label: '口语痕迹可见', desc: '部分表达偏日常或模糊，建议优先替换口语短语与缩合形式。' };
+    }
+    if (score >= 40) {
+      return { label: '口语化较明显', desc: '口语表达较密集，建议逐处替换，并复核句式与搭配。' };
+    }
+    return { label: '需系统改写', desc: '当前文本接近口语或草稿语体，建议先重构句子，再处理词汇。' };
+  }
+
+  /* ------------------------------------------------------------------------
+     Main analysis
+     ------------------------------------------------------------------------ */
+
+  function analyzeText(rawText) {
+    var text = String(rawText == null ? '' : rawText);
+    var tokens = text.match(WORD_RE) || [];
+
+    var words = tokens.length;
+    var typesSet = new Set();
+    var syllables = 0;
+    var letters = 0;
+
+    for (var i = 0; i < tokens.length; i += 1) {
+      var token = tokens[i];
+      typesSet.add(normApos(token).toLowerCase());
+      syllables += countSyllablesInToken(token);
+      letters += token.replace(/[^A-Za-z]/g, '').length;
+    }
+
+    var types = typesSet.size;
+    var spans = getSentenceSpans(text);
+    var sentences = spans.length;
+    var issues = detectIssues(text, spans);
+
+    var ttr = words ? types / words : 0;
+    var avgWord = words ? letters / words : 0;
+    var avgSentence = sentences ? words / sentences : 0;
+
+    var valid = words >= MIN_WORDS && sentences > 0;
+
+    var ease = null;
+    var fk = null;
+    var easeBand = null;
+    var fkBand = null;
+
+    if (valid) {
+      var spp = syllables / words;
+      ease = clamp(206.835 - 1.015 * avgSentence - 84.6 * spp, 0, 100);
+      fk = Math.max(0, 0.39 * avgSentence + 11.8 * spp - 15.59);
+      ease = round1(ease);
+      fk = round1(fk);
+      easeBand = getEaseBand(ease);
+      fkBand = getFkBand(fk);
+    }
+
+    var counts = { phrase: 0, contraction: 0, vague: 0 };
+    var weighted = 0;
+    for (var j = 0; j < issues.length; j += 1) {
+      var group = issues[j].term.group;
+      counts[group] = (counts[group] || 0) + 1;
+      weighted += issues[j].term.weight;
+    }
+
+    var registerScore = null;
+    var registerBand = null;
+    if (valid) {
+      var density = (weighted / words) * 100;
+      registerScore = clamp(Math.round(100 - density * 3.6), 0, 100);
+      registerBand = getRegisterBand(registerScore);
+    }
+
+    return {
+      text: text,
+      words: words,
+      types: types,
+      sentences: sentences,
+      syllables: syllables,
+      letters: letters,
+      ttr: ttr,
+      avgWord: avgWord,
+      avgSentence: avgSentence,
+      valid: valid,
+      shortSample: words > 0 && words < 50,
+      ease: ease,
+      fk: fk,
+      easeBand: easeBand,
+      fkBand: fkBand,
+      issues: issues,
+      counts: counts,
+      weighted: weighted,
+      registerScore: registerScore,
+      registerBand: registerBand,
+      spans: spans
+    };
+  }
+
+  /* Extract a readable window around an occurrence, without cutting words. */
+  function contextParts(text, start, end, radius) {
+    var r = radius == null ? 54 : radius;
+    var from = Math.max(0, start - r);
+    var to = Math.min(text.length, end + r);
+
+    if (from > 0) {
+      var rel = text.slice(from, start).search(/\s/);
+      if (rel !== -1) from = from + rel + 1;
+    }
+    if (to < text.length) {
+      var seg = text.slice(end, to);
+      var lastWs = Math.max(seg.lastIndexOf(' '), seg.lastIndexOf('\n'), seg.lastIndexOf('\t'));
+      if (lastWs !== -1) to = end + lastWs;
+    }
+
+    var before = text.slice(from, start).replace(/\s+/g, ' ').replace(/^\s+/, '');
+    var after = text.slice(end, to).replace(/\s+/g, ' ').replace(/\s+$/, '');
+
+    return {
+      lead: from > 0 ? '… ' : '',
+      before: before,
+      hit: text.slice(start, end),
+      after: after,
+      trail: to < text.length ? ' …' : ''
+    };
+  }
+
+  window.RegisterAnalysis = {
+    analyzeText: analyzeText,
+    getEaseBand: getEaseBand,
+    getFkBand: getFkBand,
+    getRegisterBand: getRegisterBand,
+    getSentenceSpans: getSentenceSpans,
+    contextParts: contextParts,
+    countSyllablesInToken: countSyllablesInToken
+  };
+})();
+
+  </script>
+  <script>
+/* Register UI controller — DOM, interactions, export. */
+(function () {
+  'use strict';
+
+  var LEX = window.RegisterLexicon;
+  var Analysis = window.RegisterAnalysis;
+
+  var MIN_WORDS = LEX.MIN_WORDS;
+  var MAX_CHARS = LEX.MAX_CHARS;
+  var SAMPLE_TEXT = LEX.SAMPLE_TEXT;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    textarea: $('essayInput'),
+    editView: $('editView'),
+    annotatedView: $('annotatedView'),
+    annotatedContent: $('annotatedContent'),
+    annotatedLegend: $('annotatedLegend'),
+    tabEdit: $('tabEdit'),
+    tabAnnotated: $('tabAnnotated'),
+    tabIssueCount: $('tabIssueCount'),
+    sampleBtn: $('sampleBtn'),
+    clearBtn: $('clearBtn'),
+    importBtn: $('importBtn'),
+    fileInput: $('fileInput'),
+    analyzeBtn: $('analyzeBtn'),
+    draftCount: $('draftCount'),
+    draftStatus: $('draftStatus'),
+    statWords: $('statWords'),
+    statSentences: $('statSentences'),
+    statAvgSentence: $('statAvgSentence'),
+    statAvgWord: $('statAvgWord'),
+    statTtr: $('statTtr'),
+    statTtrSub: $('statTtrSub'),
+    easeScore: $('easeScore'),
+    easeBand: $('easeBand'),
+    easeMarker: $('easeMarker'),
+    easeDesc: $('easeDesc'),
+    fkScore: $('fkScore'),
+    fkBand: $('fkBand'),
+    fkMarker: $('fkMarker'),
+    fkDesc: $('fkDesc'),
+    registerScore: $('registerScore'),
+    registerBand: $('registerBand'),
+    registerBar: $('registerBar'),
+    registerDesc: $('registerDesc'),
+    registerBreakdown: $('registerBreakdown'),
+    exportBtn: $('exportBtn'),
+    issueBadge: $('issueBadge'),
+    issueSub: $('issueSub'),
+    replaceAllBtn: $('replaceAllBtn'),
+    undoBtn: $('undoBtn'),
+    issuesEmpty: $('issuesEmpty'),
+    issuesList: $('issuesList'),
+    dropOverlay: $('dropOverlay'),
+    toast: $('toast')
+  };
+
+  var state = {
+    text: '',
+    analysis: null,
+    history: [],
+    tab: 'edit',
+    debounceTimer: null,
+    analyzing: false,
+    toastTimer: null,
+    bumpTimer: null,
+    lastIssueCount: 0,
+    dragDepth: 0
+  };
+
+  var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return ESC_MAP[ch]; });
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function applyCase(original, replacement) {
+    if (!original) return replacement;
+    if (/^[A-Z]/.test(original)) {
+      if (original.length > 2 && original === original.toUpperCase()) {
+        return replacement.toUpperCase();
+      }
+      return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+    }
+    return replacement;
+  }
+
+  function showToast(message) {
+    els.toast.textContent = message;
+    els.toast.classList.add('is-visible');
+    window.clearTimeout(state.toastTimer);
+    state.toastTimer = window.setTimeout(function () {
+      els.toast.classList.remove('is-visible');
+    }, 2800);
+  }
+
+  /* ------------------------------------------------------------------------
+     Render: metrics & status
+     ------------------------------------------------------------------------ */
+
+  function updateDraftStatus() {
+    var el = els.draftStatus;
+    var a = state.analysis;
+    el.classList.remove('is-dirty');
+
+    if (state.analyzing) {
+      el.textContent = '正在审读…';
+      el.classList.add('is-dirty');
+      return;
+    }
+    if (!state.text.trim()) {
+      el.textContent = '等待输入原稿';
+      return;
+    }
+    if (!a || a.words === 0) {
+      el.textContent = '未识别到英文单词';
+      el.classList.add('is-dirty');
+      return;
+    }
+    if (!a.valid) {
+      el.textContent = '文本过短 · 可读性暂不评估（至少 10 词）';
+      el.classList.add('is-dirty');
+      return;
+    }
+    el.textContent = '已自动审读 · 结果随文本更新';
+  }
+
+  function renderMetrics(a) {
+    if (!a || a.words === 0) {
+      els.statWords.textContent = '—';
+      els.statSentences.textContent = '—';
+      els.statAvgSentence.textContent = '—';
+      els.statAvgWord.textContent = '—';
+      els.statTtr.textContent = '—';
+      els.statTtrSub.textContent = '类符 ÷ 形符';
+      els.draftCount.textContent = '0 words · 0 sentences';
+      updateDraftStatus();
+      return;
+    }
+
+    els.statWords.textContent = String(a.words);
+    els.statSentences.textContent = String(a.sentences);
+    els.statAvgSentence.textContent = a.avgSentence.toFixed(1);
+    els.statAvgWord.textContent = a.avgWord.toFixed(2);
+    els.statTtr.textContent = a.ttr.toFixed(2);
+    els.statTtrSub.textContent = '类符 ' + a.types + ' / 形符 ' + a.words;
+
+    els.draftCount.textContent = a.words + (a.words === 1 ? ' word' : ' words') + ' · ' +
+      a.sentences + (a.sentences === 1 ? ' sentence' : ' sentences');
+    updateDraftStatus();
+  }
+
+  /* ------------------------------------------------------------------------
+     Render: diagnosis
+     ------------------------------------------------------------------------ */
+
+  function setBand(el, text, tone) {
+    el.textContent = text;
+    el.dataset.tone = tone || 'neutral';
+  }
+
+  function renderDiagnosis(a) {
+    var hasText = a && a.words > 0;
+    var valid = !!(a && a.valid);
+    var shortNote = valid && a.shortSample ? ' 样本不足 50 词，分数波动较大。' : '';
+
+    /* Reading ease */
+    if (valid) {
+      var eb = a.easeBand;
+      els.easeScore.textContent = a.ease.toFixed(1);
+      setBand(els.easeBand, eb.label, eb.tone);
+      els.easeMarker.style.left = clamp(a.ease, 0, 100) + '%';
+      els.easeMarker.parentElement.classList.add('is-ready');
+      els.easeDesc.textContent = eb.label + '（' + eb.en + '）：' + eb.desc + shortNote;
+      els.easeDesc.classList.remove('is-empty');
+    } else {
+      els.easeScore.textContent = '—';
+      setBand(els.easeBand, hasText ? '文本过短' : '等待文本', 'neutral');
+      els.easeMarker.style.left = '50%';
+      els.easeMarker.parentElement.classList.remove('is-ready');
+      els.easeDesc.textContent = hasText
+        ? '至少输入 10 个英文单词，才能生成可读性判断。'
+        : '输入文本后，这里会给出阅读难度判断与写作提示。';
+      els.easeDesc.classList.add('is-empty');
+    }
+
+    /* Flesch-Kincaid grade */
+    if (valid) {
+      var fb = a.fkBand;
+      els.fkScore.textContent = a.fk.toFixed(1);
+      setBand(els.fkBand, fb.label, a.fk <= 12 ? 'easy' : (a.fk <= 16 ? 'mid' : 'hard'));
+      els.fkMarker.style.left = (clamp(a.fk, 0, 18) / 18 * 100) + '%';
+      els.fkMarker.parentElement.classList.add('is-ready');
+      els.fkDesc.textContent = '约相当于美国 ' + a.fk.toFixed(1) + ' 年级（' + fb.label + '）：' + fb.note + shortNote;
+      els.fkDesc.classList.remove('is-empty');
+    } else {
+      els.fkScore.textContent = '—';
+      setBand(els.fkBand, hasText ? '文本过短' : '等待文本', 'neutral');
+      els.fkMarker.style.left = '50%';
+      els.fkMarker.parentElement.classList.remove('is-ready');
+      els.fkDesc.textContent = '年级指数预测文本所需的英文阅读年级，学术说明文常见于 10–16 级。';
+      els.fkDesc.classList.add('is-empty');
+    }
+
+    /* Register */
+    if (valid) {
+      var rb = a.registerBand;
+      els.registerScore.textContent = String(a.registerScore);
+      els.registerBand.textContent = rb.label;
+      els.registerBar.style.width = a.registerScore + '%';
+      els.registerBar.parentElement.setAttribute('aria-label', '学术语域分数条：' + a.registerScore + ' / 100');
+      els.registerDesc.textContent = rb.desc + shortNote;
+    } else {
+      els.registerScore.textContent = '—';
+      els.registerBand.textContent = hasText ? '文本过短' : '等待文本';
+      els.registerBar.style.width = '0%';
+      els.registerBar.parentElement.setAttribute('aria-label', '学术语域分数条');
+      els.registerDesc.textContent = hasText
+        ? '至少输入 10 个英文单词，才能评估学术语域。'
+        : '替换口语化表达后，语域分数会随之更新。';
+    }
+
+    var counts = a ? a.counts : { phrase: 0, contraction: 0, vague: 0 };
+    els.registerBreakdown.innerHTML =
+      '<span>口语短语 <b>' + counts.phrase + '</b></span>' +
+      '<span>缩合形式 <b>' + counts.contraction + '</b></span>' +
+      '<span>模糊表达 <b>' + counts.vague + '</b></span>';
+
+    els.exportBtn.disabled = !valid;
+  }
+
+  /* ------------------------------------------------------------------------
+     Render: register issues
+     ------------------------------------------------------------------------ */
+
+  function contextHtml(text, start, end) {
+    var ctx = Analysis.contextParts(text, start, end, 54);
+    return ctx.lead + esc(ctx.before) + '<mark>' + esc(ctx.hit) + '</mark>' + esc(ctx.after) + ctx.trail;
+  }
+
+  function issueCardHtml(issue, index) {
+    var term = issue.term;
+    var selected = term.options[issue.optionIndex] || term.options[0];
+    var chips = term.options.map(function (opt, optIndex) {
+      var pressed = optIndex === issue.optionIndex;
+      var label = '将 ' + issue.text + ' 替换为 ' + opt.text + (opt.tag ? '（' + opt.tag + '）' : '');
+      return '<button type="button" class="option-chip" data-issue="' + index + '" data-option="' + optIndex + '" aria-pressed="' + pressed + '" aria-label="' + esc(label) + '">' +
+        esc(opt.text) + (opt.tag ? '<small>' + esc(opt.tag) + '</small>' : '') +
+        '</button>';
+    }).join('');
+
+    var delay = Math.min(index, 9) * 32;
+    var replacementLabel = '将第 ' + (index + 1) + ' 处替换为 ' + selected.text;
+
+    return '<article class="issue-card" id="issue-' + index + '" data-issue="' + index + '" tabindex="-1" style="animation-delay:' + delay + 'ms">' +
+      '<div class="issue-meta">' +
+        '<span class="issue-no">' + pad2(index + 1) + '</span>' +
+        '<span class="issue-cat">' + esc(term.category) + '</span>' +
+        '<span class="issue-sentence">第 ' + issue.sentenceNumber + ' 句</span>' +
+      '</div>' +
+      '<h3 class="issue-term">“' + esc(issue.text) + '”<span class="arrow" aria-hidden="true">→</span><span class="to">' + esc(selected.text) + '</span></h3>' +
+      '<p class="issue-context">' + contextHtml(state.text, issue.start, issue.end) + '</p>' +
+      '<p class="issue-note"><span>提示</span>' + esc(term.note) + '</p>' +
+      '<div class="issue-options">' +
+        '<p class="option-label">推荐表达 · 点击切换</p>' +
+        '<div class="option-chips" role="group" aria-label="' + esc(issue.text) + ' 的替代表达">' + chips + '</div>' +
+      '</div>' +
+      '<div class="issue-foot">' +
+        '<span class="issue-foot-hint">替换后自动重新审读</span>' +
+        '<button type="button" class="btn-replace" data-issue="' + index + '" aria-label="' + esc(replacementLabel) + '">替换这一处' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>' +
+        '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderIssues(a) {
+    var issues = a ? a.issues : [];
+    var n = issues.length;
+
+    els.tabIssueCount.textContent = String(n);
+    els.issueBadge.textContent = String(n);
+    els.replaceAllBtn.disabled = n === 0;
+    els.replaceAllBtn.setAttribute('aria-label', '一键全部替换，共 ' + n + ' 处');
+    els.undoBtn.disabled = state.history.length === 0;
+
+    if (n > 0) {
+      els.issueSub.textContent = '共 ' + n + ' 处非学术表达，按原文顺序排列。选择推荐表达后，可逐处替换或一键全部替换；替换后自动重新审读。';
+      els.issuesEmpty.hidden = true;
+      els.issuesList.hidden = false;
+      els.issuesList.innerHTML = issues.map(issueCardHtml).join('');
+    } else {
+      els.issuesList.hidden = true;
+      els.issuesList.innerHTML = '';
+      els.issuesEmpty.hidden = false;
+
+      var hasEnglish = !!(a && a.words > 0);
+      var titleEl = els.issuesEmpty.querySelector('h3');
+      var paraEl = els.issuesEmpty.querySelector('p');
+      if (hasEnglish) {
+        titleEl.textContent = '未发现明显口语化表达';
+        paraEl.textContent = '这段话没有命中内置词表。可读性分数与句长分布仍值得结合读者对象判断。';
+        els.issueSub.textContent = '没有命中口语化词表；这不等于文本已经完美，仍建议复核论证密度与句式变化。';
+      } else {
+        titleEl.textContent = '还没有批注';
+        paraEl.textContent = '在左侧粘贴一段英文，或点击「载入示例」，看看哪些表达可以把语域再推进一步。';
+        els.issueSub.textContent = '审读后，非学术表达会按原文顺序列在这里。';
+      }
+    }
+
+    if (n !== state.lastIssueCount && n > 0) {
+      els.issueBadge.classList.remove('is-bump');
+      void els.issueBadge.offsetWidth;
+      els.issueBadge.classList.add('is-bump');
+      window.clearTimeout(state.bumpTimer);
+      state.bumpTimer = window.setTimeout(function () {
+        els.issueBadge.classList.remove('is-bump');
+      }, 280);
+    }
+    state.lastIssueCount = n;
+  }
+
+  /* ------------------------------------------------------------------------
+     Render: annotated view & tabs
+     ------------------------------------------------------------------------ */
+
+  function renderAnnotated(a) {
+    if (!state.text.trim()) {
+      els.annotatedContent.innerHTML = '<div class="annotated-placeholder">暂无原稿。回到「编辑」粘贴文本后，这里会显示带标记的批注视图。</div>';
+      els.annotatedLegend.hidden = true;
+      return;
+    }
+
+    var issues = a ? a.issues : [];
+    var html = '';
+    var cursor = 0;
+
+    for (var i = 0; i < issues.length; i += 1) {
+      var issue = issues[i];
+      html += esc(state.text.slice(cursor, issue.start));
+      html += '<mark class="flag" data-issue="' + i + '" data-index="' + (i + 1) + '" tabindex="0" role="button" aria-label="批注 ' + (i + 1) + '：' + esc(issue.text) + '">' +
+        esc(state.text.slice(issue.start, issue.end)) + '</mark>';
+      cursor = issue.end;
+    }
+    html += esc(state.text.slice(cursor));
+
+    if (issues.length === 0) {
+      html += '\n\n<span class="annotated-placeholder">未检测到内置词表中的口语化表达。</span>';
+    }
+
+    els.annotatedContent.innerHTML = html;
+    els.annotatedLegend.hidden = issues.length === 0;
+  }
+
+  function renderTabs() {
+    var editing = state.tab === 'edit';
+    els.editView.hidden = !editing;
+    els.annotatedView.hidden = editing;
+    els.tabEdit.classList.toggle('is-active', editing);
+    els.tabAnnotated.classList.toggle('is-active', !editing);
+    els.tabEdit.setAttribute('aria-selected', String(editing));
+    els.tabAnnotated.setAttribute('aria-selected', String(!editing));
+    els.tabEdit.tabIndex = editing ? 0 : -1;
+    els.tabAnnotated.tabIndex = editing ? -1 : 0;
+    if (!editing) renderAnnotated(state.analysis);
+  }
+
+  function switchTab(tab, focusTab) {
+    state.tab = tab === 'annotated' ? 'annotated' : 'edit';
+    renderTabs();
+    if (focusTab) {
+      (state.tab === 'edit' ? els.tabEdit : els.tabAnnotated).focus();
+    }
+  }
+
+  function renderAll() {
+    renderMetrics(state.analysis);
+    renderDiagnosis(state.analysis);
+    renderIssues(state.analysis);
+    renderAnnotated(state.analysis);
+    renderTabs();
+  }
+
+  /* ------------------------------------------------------------------------
+     Analysis & text mutations
+     ------------------------------------------------------------------------ */
+
+  function applyStateText(value) {
+    state.text = value;
+    els.textarea.value = value;
+  }
+
+  function runAnalysis() {
+    window.clearTimeout(state.debounceTimer);
+    state.analyzing = false;
+    state.text = els.textarea.value;
+    state.analysis = Analysis.analyzeText(state.text);
+    renderAll();
+  }
+
+  function pushHistory(previousText) {
+    state.history.push(previousText);
+    if (state.history.length > 20) state.history.shift();
+  }
+
+  function handleInput() {
+    state.text = els.textarea.value;
+    state.history = [];
+    state.analyzing = true;
+    els.undoBtn.disabled = true;
+    updateDraftStatus();
+    window.clearTimeout(state.debounceTimer);
+    state.debounceTimer = window.setTimeout(runAnalysis, 340);
+  }
+
+  function handleManualAnalyze() {
+    runAnalysis();
+    var a = state.analysis;
+    if (!a || a.words < MIN_WORDS) {
+      showToast('至少输入 10 个英文单词，才能生成完整审读报告');
+      els.textarea.focus({ preventScroll: true });
+      return;
+    }
+    showToast(a.issues.length
+      ? '审读完成：发现 ' + a.issues.length + ' 处可升格表达'
+      : '审读完成：未发现明显口语化表达');
+  }
+
+  function selectOption(issueIndex, optionIndex) {
+    var a = state.analysis;
+    if (!a || !a.issues[issueIndex]) return;
+    var issue = a.issues[issueIndex];
+    if (optionIndex < 0 || optionIndex >= issue.term.options.length) return;
+    issue.optionIndex = optionIndex;
+    renderIssues(a);
+    var chip = els.issuesList.querySelector('.option-chip[data-issue="' + issueIndex + '"][data-option="' + optionIndex + '"]');
+    if (chip) chip.focus({ preventScroll: true });
+  }
+
+  function replaceIssue(issueIndex) {
+    var a = state.analysis;
+    if (!a || !a.issues[issueIndex]) return;
+    var issue = a.issues[issueIndex];
+    var opt = issue.term.options[issue.optionIndex] || issue.term.options[0];
+    var replacement = applyCase(issue.text, opt.text);
+    var before = state.text;
+
+    pushHistory(before);
+    applyStateText(before.slice(0, issue.start) + replacement + before.slice(issue.end));
+    runAnalysis();
+    showToast('已将“' + issue.text + '”替换为“' + replacement + '”');
+  }
+
+  function replaceAllIssues() {
+    var a = state.analysis;
+    if (!a || !a.issues.length) return;
+
+    var before = state.text;
+    var next = before;
+    var ordered = a.issues.slice().sort(function (x, y) { return y.start - x.start; });
+    var count = ordered.length;
+
+    for (var i = 0; i < ordered.length; i += 1) {
+      var issue = ordered[i];
+      var opt = issue.term.options[issue.optionIndex] || issue.term.options[0];
+      var replacement = applyCase(issue.text, opt.text);
+      next = next.slice(0, issue.start) + replacement + next.slice(issue.end);
+    }
+
+    pushHistory(before);
+    applyStateText(next);
+    runAnalysis();
+    showToast('已替换 ' + count + ' 处表达，请复核单复数、搭配与语义');
+  }
+
+  function undoLastReplace() {
+    if (!state.history.length) return;
+    var previous = state.history.pop();
+    applyStateText(previous);
+    runAnalysis();
+    showToast('已撤销上一次替换');
+  }
+
+  function clearText() {
+    var hadText = state.text.trim().length > 0;
+    window.clearTimeout(state.debounceTimer);
+    applyStateText('');
+    state.history = [];
+    runAnalysis();
+    switchTab('edit');
+    if (hadText) showToast('原稿已清空');
+  }
+
+  function loadSample() {
+    window.clearTimeout(state.debounceTimer);
+    applyStateText(SAMPLE_TEXT.slice(0, MAX_CHARS));
+    state.history = [];
+    runAnalysis();
+    switchTab('edit');
+    els.textarea.focus({ preventScroll: true });
+    var n = state.analysis ? state.analysis.issues.length : 0;
+    showToast('示例已载入：发现 ' + n + ' 处可升格表达');
+  }
+
+  function focusIssue(issueIndex) {
+    var card = document.getElementById('issue-' + issueIndex);
+    if (!card) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    card.focus({ preventScroll: true });
+    card.classList.remove('is-flash');
+    void card.offsetWidth;
+    card.classList.add('is-flash');
+    window.setTimeout(function () { card.classList.remove('is-flash'); }, 1400);
+  }
+
+  /* ------------------------------------------------------------------------
+     File import & drag-and-drop
+     ------------------------------------------------------------------------ */
+
+  function loadFile(file) {
+    if (!file) return;
+    var isTxt = /\.txt$/i.test(file.name || '') || file.type === 'text/plain';
+    if (!isTxt) {
+      showToast('目前仅支持导入 .txt 文本文件');
+      return;
+    }
+    if (file.size > 500 * 1024) {
+      showToast('文件过大，请导入 500 KB 以内的 .txt 文件');
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function () {
+      var content = String(reader.result == null ? '' : reader.result).replace(/^\ufeff/, '');
+      if (!content.trim()) {
+        showToast('文件内容为空');
+        return;
+      }
+      var truncated = content.length > MAX_CHARS;
+      if (truncated) content = content.slice(0, MAX_CHARS);
+
+      window.clearTimeout(state.debounceTimer);
+      applyStateText(content);
+      state.history = [];
+      runAnalysis();
+      switchTab('edit');
+      els.textarea.focus({ preventScroll: true });
+      showToast(truncated
+        ? '文件较长，已截取前 120,000 个字符进行审读'
+        : '已导入 ' + file.name);
+    };
+    reader.onerror = function () {
+      showToast('读取文件失败，请重试');
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function hasFiles(event) {
+    var dt = event.dataTransfer;
+    if (!dt) return false;
+    if (dt.types) {
+      for (var i = 0; i < dt.types.length; i += 1) {
+        if (dt.types[i] === 'Files') return true;
+      }
+    }
+    return false;
+  }
+
+  function showDropOverlay(show) {
+    els.dropOverlay.hidden = !show;
+  }
+
+  /* ------------------------------------------------------------------------
+     Export
+     ------------------------------------------------------------------------ */
+
+  function pad4(n) {
+    return String(n).padStart(4, '0');
+  }
+
+  function formatDateTime(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function fileStamp(d) {
+    return String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+
+  function plainContext(text, start, end) {
+    var ctx = Analysis.contextParts(text, start, end, 46);
+    return (ctx.lead + ctx.before + ctx.hit + ctx.after + ctx.trail).replace(/\s+/g, ' ').trim();
+  }
+
+  function buildReport(a) {
+    var now = new Date();
+    var sep = '========================================================';
+    var thin = '--------------------------------------------------------';
+    var lines = [];
+
+    lines.push('REGISTER · 英文学术写作审读报告');
+    lines.push('生成时间：' + formatDateTime(now));
+    lines.push(sep);
+    lines.push('');
+
+    lines.push('一、文本统计');
+    lines.push('总词数：' + a.words);
+    lines.push('句子数：' + a.sentences);
+    lines.push('平均词长：' + a.avgWord.toFixed(2) + ' 字母/词');
+    lines.push('平均句长：' + a.avgSentence.toFixed(1) + ' 词/句');
+    lines.push('词汇丰富度（TTR）：' + a.ttr.toFixed(2) + '（类符 ' + a.types + ' / 形符 ' + a.words + '）');
+    lines.push('');
+
+    lines.push('二、可读性分析');
+    if (a.valid) {
+      lines.push('Flesch Reading Ease：' + a.ease.toFixed(1) + ' / 100（' + a.easeBand.label + ' · ' + a.easeBand.en + '）');
+      lines.push('  说明：' + a.easeBand.desc);
+      lines.push('Flesch-Kincaid Grade Level：' + a.fk.toFixed(1) + '（' + a.fkBand.label + '）');
+      lines.push('  说明：约相当于美国 ' + a.fk.toFixed(1) + ' 年级阅读水平；' + a.fkBand.note);
+      if (a.shortSample) lines.push('  注：样本不足 50 词，可读性分数波动较大，建议结合更长文本判断。');
+    } else {
+      lines.push('文本不足 10 个英文单词，未生成可读性评分。');
+    }
+    lines.push('');
+
+    lines.push('三、学术语域');
+    if (a.valid) {
+      lines.push('语域正式度（启发式）：' + a.registerScore + ' / 100（' + a.registerBand.label + '）');
+      lines.push('  说明：' + a.registerBand.desc);
+    } else {
+      lines.push('文本不足 10 个英文单词，未评估学术语域。');
+    }
+    lines.push('检测到非学术表达：' + a.issues.length + ' 处（口语短语 ' + a.counts.phrase + '，缩合形式 ' + a.counts.contraction + '，模糊表达 ' + a.counts.vague + '）');
+    lines.push('');
+
+    lines.push('四、修改建议（按原文顺序）');
+    if (a.issues.length) {
+      for (var i = 0; i < a.issues.length; i += 1) {
+        var issue = a.issues[i];
+        var opt = issue.term.options[issue.optionIndex] || issue.term.options[0];
+        lines.push(pad2(i + 1) + '. “' + issue.text + '” → ' + opt.text + '  [' + issue.term.category + ' · 第 ' + issue.sentenceNumber + ' 句]');
+        lines.push('   提示：' + issue.term.note);
+        lines.push('   语境：' + plainContext(a.text, issue.start, issue.end));
+        lines.push('');
+      }
+    } else {
+      lines.push('未检测到内置词表中的非学术表达。');
+      lines.push('');
+    }
+
+    lines.push(thin);
+    lines.push('五、当前原稿');
+    lines.push(a.text.trim());
+    lines.push('');
+
+    lines.push(thin);
+    lines.push('六、方法说明');
+    lines.push('· 词数按英文词形切分，缩合形式计为一个词；句数按 . ! ? 切分并排除常见缩写与小数。');
+    lines.push('· TTR = 不重复词形数 ÷ 总词数（均转为小写）；TTR 对文本长度敏感，宜做同篇幅比较。');
+    lines.push('· Flesch Reading Ease = 206.835 − 1.015 × (词数/句数) − 84.6 × (音节数/词数)。');
+    lines.push('· Flesch-Kincaid Grade = 0.39 × (词数/句数) + 11.8 × (音节数/词数) − 15.59。');
+    lines.push('· 音节数由规则估算；语域正式度为启发式反馈，不是标准化考试评分。');
+    lines.push('· 替换建议不理解整段论证，一键替换后请复核单复数、时态、搭配与语义。');
+    lines.push('· 本报告由浏览器本地生成，原稿未上传。');
+
+    return lines.join('\n');
+  }
+
+  function exportReport() {
+    var a = state.analysis;
+    if (!a || !a.valid) {
+      showToast('至少输入 10 个英文单词，才能导出完整报告');
+      return;
+    }
+
+    var now = new Date();
+    var content = '\ufeff' + buildReport(a) + '\n';
+    var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'register-report-' + fileStamp(now) + '.txt';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+    showToast('审读报告已导出为 .txt 文件');
+  }
+
+  /* ------------------------------------------------------------------------
+     Events
+     ------------------------------------------------------------------------ */
+
+  function bindEvents() {
+    els.textarea.addEventListener('input', handleInput);
+
+    els.analyzeBtn.addEventListener('click', handleManualAnalyze);
+    els.sampleBtn.addEventListener('click', loadSample);
+    els.clearBtn.addEventListener('click', clearText);
+    els.undoBtn.addEventListener('click', undoLastReplace);
+    els.replaceAllBtn.addEventListener('click', replaceAllIssues);
+    els.exportBtn.addEventListener('click', exportReport);
+
+    els.importBtn.addEventListener('click', function () { els.fileInput.click(); });
+    els.fileInput.addEventListener('change', function () {
+      var file = els.fileInput.files && els.fileInput.files[0];
+      loadFile(file);
+      els.fileInput.value = '';
+    });
+
+    els.tabEdit.addEventListener('click', function () { switchTab('edit'); });
+    els.tabAnnotated.addEventListener('click', function () { switchTab('annotated'); });
+
+    [els.tabEdit, els.tabAnnotated].forEach(function (tab) {
+      tab.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          switchTab(state.tab === 'edit' ? 'annotated' : 'edit', true);
+        }
+      });
+    });
+
+    els.issuesList.addEventListener('click', function (event) {
+      var chip = event.target.closest('.option-chip');
+      if (chip) {
+        selectOption(Number(chip.dataset.issue), Number(chip.dataset.option));
+        return;
+      }
+      var replaceBtn = event.target.closest('.btn-replace');
+      if (replaceBtn) {
+        replaceIssue(Number(replaceBtn.dataset.issue));
+      }
+    });
+
+    els.annotatedContent.addEventListener('click', function (event) {
+      var mark = event.target.closest('mark.flag');
+      if (mark) focusIssue(Number(mark.dataset.issue));
+    });
+
+    els.annotatedContent.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      var mark = event.target.closest('mark.flag');
+      if (!mark) return;
+      event.preventDefault();
+      focusIssue(Number(mark.dataset.issue));
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+        event.preventDefault();
+        handleManualAnalyze();
+      }
+    });
+
+    /* Drag & drop a .txt file anywhere on the page */
+    window.addEventListener('dragenter', function (event) {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      state.dragDepth += 1;
+      showDropOverlay(true);
+    });
+
+    window.addEventListener('dragover', function (event) {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+    });
+
+    window.addEventListener('dragleave', function (event) {
+      if (!hasFiles(event)) return;
+      state.dragDepth = Math.max(0, state.dragDepth - 1);
+      if (state.dragDepth === 0) showDropOverlay(false);
+    });
+
+    window.addEventListener('drop', function (event) {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      state.dragDepth = 0;
+      showDropOverlay(false);
+      var files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) loadFile(files[0]);
+    });
+  }
+
+  function init() {
+    var kbd = els.analyzeBtn.querySelector('kbd');
+    if (kbd) {
+      var isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+      kbd.textContent = isMac ? '⌘↵' : 'Ctrl↵';
+    }
+    bindEvents();
+    runAnalysis();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
 </body>
 </html>
