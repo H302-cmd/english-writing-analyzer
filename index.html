@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register 是一款面向英语专业学生的英文学术写作审读工具：量化文本可读性，高亮口语化表达，并支持一键学术化替换与报告导出。">
+  <meta name="theme-color" content="#1c1b18">
+  <title>Register · 英文学术写作审读台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1b18'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23f7f1e5' text-anchor='middle'%3ER%3C/text%3E%3Ccircle cx='50' cy='46' r='4' fill='%23a63d28'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/lexicon.js" defer></script>
+  <script src="js/analysis.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到审读台</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Register 首页">
+        <span class="brand-mark" aria-hidden="true">R<i>.</i></span>
+        <span class="brand-copy">
+          <strong>REGISTER</strong>
+          <small>学术写作审读台</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          本地计算 · 文本不上传
+        </span>
+        <a class="header-link" href="#method">评分说明</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>VOL. 01</span> READABILITY &amp; ACADEMIC REGISTER</p>
+        <h1 id="heroTitle">让英文写作，<br><span class="hero-em">经得起细读。</span></h1>
+        <p class="lede">面向英语专业学生的文本审读工具。量化可读性，标出口语化表达，在保留原意的前提下，把课程作业与论文推向更稳定的学术语域。</p>
+      </div>
+      <aside class="hero-note" aria-label="审读流程">
+        <div class="stamp" aria-hidden="true"><span>细读</span><small>PROOF</small></div>
+        <p class="hero-note-title">READING FLOW</p>
+        <ol>
+          <li><span>01</span>粘贴原稿</li>
+          <li><span>02</span>读取诊断</li>
+          <li><span>03</span>逐处升格</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="metrics" aria-label="文本基础统计">
+      <article class="metric">
+        <p class="metric-label">总词数 <small>WORDS</small></p>
+        <p class="metric-value" id="statWords">—</p>
+        <p class="metric-sub">英文词形计数</p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">句子数 <small>SENTENCES</small></p>
+        <p class="metric-value" id="statSentences">—</p>
+        <p class="metric-sub">按句末标点切分</p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">平均句长 <small>WORDS / SENTENCE</small></p>
+        <p class="metric-value" id="statAvgSentence">—</p>
+        <p class="metric-sub">词数 ÷ 句数</p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">平均词长 <small>LETTERS / WORD</small></p>
+        <p class="metric-value" id="statAvgWord">—</p>
+        <p class="metric-sub">字母数 ÷ 词数</p>
+      </article>
+      <article class="metric">
+        <p class="metric-label">词汇丰富度 <small>TTR</small></p>
+        <p class="metric-value" id="statTtr">—</p>
+        <p class="metric-sub" id="statTtrSub">类符 ÷ 形符</p>
+      </article>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="文本审读工作区">
+      <article class="manuscript-card">
+        <header class="card-head">
+          <div>
+            <p class="section-kicker">MANUSCRIPT</p>
+            <h2>原稿</h2>
+          </div>
+          <div class="editor-tabs" role="tablist" aria-label="原稿视图">
+            <button type="button" class="editor-tab is-active" id="tabEdit" role="tab" aria-selected="true" aria-controls="editView" data-tab="edit">编辑</button>
+            <button type="button" class="editor-tab" id="tabAnnotated" role="tab" aria-selected="false" aria-controls="annotatedView" data-tab="annotated">批注视图 <span id="tabIssueCount">0</span></button>
+          </div>
+        </header>
+
+        <div class="manuscript-body">
+          <div class="editor-view" id="editView" role="tabpanel" aria-labelledby="tabEdit">
+            <label class="sr-only" for="essayInput">输入或粘贴英文文本</label>
+            <textarea id="essayInput" maxlength="120000" spellcheck="true" autocomplete="off" autocapitalize="off" placeholder="Paste your essay or paragraph here…&#10;&#10;例如：Nowadays, a lot of students think that good writing is all about using big words.&#10;&#10;输入后会自动审读；也可以直接拖入 .txt 文件。"></textarea>
+            <div class="drop-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              拖入 .txt 文件
+            </div>
+          </div>
+          <div class="annotated-view" id="annotatedView" role="tabpanel" aria-labelledby="tabAnnotated" hidden>
+            <div class="annotated-content" id="annotatedContent"></div>
+            <div class="annotated-legend" id="annotatedLegend">
+              <span><mark class="flag">口语化表达</mark> 点击标记可定位到对应批注</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="editor-foot">
+          <div class="draft-meta">
+            <p class="draft-count" id="draftCount">0 words · 0 sentences</p>
+            <p class="draft-status" id="draftStatus">等待输入原稿</p>
+          </div>
+          <div class="editor-actions">
+            <input type="file" id="fileInput" accept=".txt,text/plain" aria-label="导入 .txt 文件" hidden>
+            <button type="button" class="btn btn-quiet" id="sampleBtn">载入示例</button>
+            <button type="button" class="btn btn-quiet" id="clearBtn">清空</button>
+            <button type="button" class="btn btn-quiet icon-btn" id="importBtn" title="导入 .txt 文件" aria-label="导入 .txt 文件">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </button>
+            <button type="button" class="btn btn-ink" id="analyzeBtn">审读文本 <kbd>⌘↵</kbd></button>
+          </div>
+        </footer>
+      </article>
+
+      <aside class="diagnosis" aria-label="审读结果">
+        <article class="readability-card">
+          <header class="panel-head">
+            <div>
+              <p class="section-kicker light">DIAGNOSIS</p>
+              <h2>可读性诊断</h2>
+            </div>
+            <span class="panel-ref">Flesch · Kincaid</span>
+          </header>
+
+          <div class="ease-block">
+            <div class="score-row">
+              <p class="score-label">阅读易度 <small>READING EASE</small></p>
+              <div class="score-main">
+                <span class="score-number" id="easeScore">—</span>
+                <span class="score-outof">/ 100</span>
+                <span class="band-pill" id="easeBand">等待文本</span>
+              </div>
+            </div>
+            <div class="ease-scale" aria-hidden="true">
+              <div class="scale-track">
+                <span class="scale-zone z1"></span><span class="scale-zone z2"></span><span class="scale-zone z3"></span><span class="scale-zone z4"></span><span class="scale-zone z5"></span><span class="scale-zone z6"></span><span class="scale-zone z7"></span>
+              </div>
+              <div class="scale-marker" id="easeMarker"></div>
+              <div class="scale-ticks"><span>0</span><span>30</span><span>50</span><span>70</span><span>90</span><span>100</span></div>
+              <div class="scale-ends"><span>艰深</span><span>易读</span></div>
+            </div>
+            <p class="score-desc" id="easeDesc">输入文本后，这里会给出阅读难度判断与写作提示。</p>
+          </div>
+
+          <div class="fk-block">
+            <div class="score-row">
+              <p class="score-label">年级指数 <small>FK GRADE LEVEL</small></p>
+              <div class="score-main">
+                <span class="score-number small" id="fkScore">—</span>
+                <span class="score-outof">年级</span>
+                <span class="band-pill" id="fkBand">等待文本</span>
+              </div>
+            </div>
+            <div class="fk-scale" aria-hidden="true">
+              <div class="fk-band-target"></div>
+              <div class="fk-track"></div>
+              <div class="fk-marker" id="fkMarker"></div>
+              <div class="scale-ticks"><span>0</span><span>6</span><span>12</span><span>18</span></div>
+            </div>
+            <p class="score-desc" id="fkDesc">年级指数预测文本所需的英文阅读年级，学术说明文常见于 10–16 级。</p>
+          </div>
+        </article>
+
+        <article class="register-card">
+          <header class="register-head">
+            <div>
+              <p class="section-kicker light">REGISTER</p>
+              <h2>学术语域</h2>
+            </div>
+            <span class="register-chip">启发式评估</span>
+          </header>
+          <div class="register-score-row">
+            <span class="register-score" id="registerScore">—</span>
+            <span class="register-denom">/ 100</span>
+            <span class="register-band" id="registerBand">等待文本</span>
+          </div>
+          <div class="register-bar" role="img" aria-label="学术语域分数条"><span id="registerBar"></span></div>
+          <p class="register-desc" id="registerDesc">替换口语化表达后，语域分数会随之更新。</p>
+          <div class="register-breakdown" id="registerBreakdown">
+            <span>口语短语 <b>0</b></span>
+            <span>缩合形式 <b>0</b></span>
+            <span>模糊表达 <b>0</b></span>
+          </div>
+          <div class="register-actions">
+            <button type="button" class="btn btn-cream" id="exportBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              导出报告 .txt
+            </button>
+            <span class="register-footnote">本地生成 · 不上传</span>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="issues-section" aria-labelledby="issuesTitle">
+      <header class="issues-head">
+        <div>
+          <p class="section-kicker">MARGINALIA</p>
+          <h2 id="issuesTitle">语域批注 <span class="issue-badge" id="issueBadge">0</span></h2>
+          <p class="issues-sub" id="issueSub">审读后，非学术表达会按原文顺序列在这里。</p>
+        </div>
+        <div class="issues-actions">
+          <button type="button" class="btn btn-quiet" id="undoBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg>
+            撤销
+          </button>
+          <button type="button" class="btn btn-accent" id="replaceAllBtn" disabled>
+            一键全部替换
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="issues-empty" id="issuesEmpty">
+        <svg class="empty-art" viewBox="0 0 120 96" aria-hidden="true">
+          <rect x="22" y="10" width="68" height="78" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M34 30h44M34 42h44M34 54h34M34 66h24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+          <path d="M78 50l14 14M92 50 78 64" stroke="#a63d28" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="86" cy="28" r="10" fill="none" stroke="#a63d28" stroke-width="1.5"/>
+          <path d="M82 28h8M86 24v8" stroke="#a63d28" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>还没有批注</h3>
+        <p>在左侧粘贴一段英文，或点击「载入示例」，看看哪些表达可以把语域再推进一步。</p>
+      </div>
+      <div class="issues-grid" id="issuesList"></div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="methodTitle">
+      <div class="method-head">
+        <p class="section-kicker">METHOD &amp; NOTES</p>
+        <h2 id="methodTitle">数字背后，是什么？</h2>
+      </div>
+      <div class="method-grid">
+        <article class="method-item">
+          <span class="method-no">01</span>
+          <h3>指标口径</h3>
+          <p>词数按英文词形切分，缩合形式（如 doesn’t）计为一个词；句数按 <code>. ! ?</code> 切分，并排除常见缩写与小数。TTR = 不重复词形数 ÷ 总词数（均转为小写）。音节数由规则估算。</p>
+          <p class="formula">FRE = 206.835 − 1.015 × (词数/句数) − 84.6 × (音节数/词数)</p>
+          <p class="formula">FKGL = 0.39 × (词数/句数) + 11.8 × (音节数/词数) − 15.59</p>
+        </article>
+        <article class="method-item">
+          <span class="method-no">02</span>
+          <h3>如何判读</h3>
+          <p>阅读易度越高越容易读，但学术写作并不追求「越易读越好」。30–60 通常对应有一定论证密度的说明文；低于 30 往往意味着句子过长或抽象词过密，应检查是否牺牲了清晰度。</p>
+          <p>TTR 对文本长度敏感：短文天然偏高，建议只做同篇幅文本之间的比较。语域分数为启发式反馈，不是标准化考试评分。</p>
+        </article>
+        <article class="method-item">
+          <span class="method-no">03</span>
+          <h3>替换的边界</h3>
+          <p>工具只提供「可替换的候选」，不理解整段论证。一键替换后请复核单复数、时态、搭配与语义；尤其是 <em>a lot of</em>、<em>things</em> 与 <em>good</em> 这类高度依赖语境的表达。</p>
+          <p>全部计算在浏览器本地完成；原稿不会离开这台设备，刷新页面后不会保留。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">REGISTER <i>/</i> 学术写作审读台</span>
+      <span class="footer-meta">Local-first · No tracking · v1.0</span>
+    </div>
+  </footer>
+
+  <div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true">
+    <div class="drop-overlay-inner">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <strong>松开以导入 .txt 原稿</strong>
+      <span>文件内容会直接载入编辑区</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">此工具需要启用 JavaScript 才能在本地完成文本分析与批注。</div>
+  </noscript>
+</body>
+</html>

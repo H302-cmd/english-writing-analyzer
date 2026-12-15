@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs & local tooling
+*.log
+node_modules/
+.env
+
+# Local exports from the app
+*-report-*.txt
